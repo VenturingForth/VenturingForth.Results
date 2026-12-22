@@ -44,4 +44,96 @@ public record Error
         Type = type;
         Metadata = metadata;
     }
+
+    /// <summary>
+    /// Creates a new instance of the <see cref="Error"/> class with the specified code, description and optional metadata, and sets the error type to <see cref="ErrorType.Failure"/>.
+    /// </summary>
+    /// <param name="code"></param>
+    /// <param name="description"></param>
+    /// <param name="metadata"></param>
+    /// <returns></returns>
+    public static Error Failure(string code, string description, IReadOnlyDictionary<string, object?>? metadata = null) =>
+        new(code, description, ErrorType.Failure, metadata);
+
+    /// <summary>
+    /// Creates a new instance of the <see cref="Error"/> class with the specified code, description and optional metadata, and sets the error type to <see cref="ErrorType.Validation"/>.
+    /// </summary>
+    /// <param name="code"></param>
+    /// <param name="description"></param>
+    /// <param name="metadata"></param>
+    /// <returns></returns>
+    public static Error Validation(string code, string description, IReadOnlyDictionary<string, object?>? metadata = null) =>
+        new(code, description, ErrorType.Validation, metadata);
+
+    /// <summary>
+    /// Creates a new instance of the <see cref="Error"/> class with the specified code, description and optional metadata, and sets the error type to <see cref="ErrorType.NotFound"/>.
+    /// </summary>
+    /// <param name="code"></param>
+    /// <param name="description"></param> 
+    /// <param name="metadata"></param>
+    /// <returns></returns>
+    public static Error NotFound(string code, string description, IReadOnlyDictionary<string, object?>? metadata = null) =>
+        new(code, description, ErrorType.NotFound, metadata);
+    
+    /// <summary>
+    /// Creates a new instance of the <see cref="Error"/> class with the specified code, description and optional metadata, and sets the error type to <see cref="ErrorType.Conflict"/>.
+    /// </summary>
+    /// <param name="code"></param>
+    /// <param name="description"></param>
+    /// <param name="metadata"></param>
+    /// <returns></returns>
+    public static Error Conflict(string code, string description, IReadOnlyDictionary<string, object?>? metadata = null) =>
+        new(code, description, ErrorType.Conflict, metadata);
+
+    /// <summary>
+    /// Creates a new instance of the <see cref="Error"/> class with the specified code, description and optional metadata, and sets the error type to <see cref="ErrorType.Unauthorised"/>.
+    /// </summary>
+    /// <param name="code"></param>
+    /// <param name="description"></param>
+    /// <param name="metadata"></param>
+    /// <returns></returns>
+    public static Error Unauthorised(string code, string description, IReadOnlyDictionary<string, object?>? metadata = null) =>
+        new(code, description, ErrorType.Unauthorised, metadata);
+
+    /// <summary>
+    /// Creates a new instance of the <see cref="Error"/> class with the specified code, description and optional metadata, and sets the error type to <see cref="ErrorType.Forbidden"/>.
+    /// </summary>
+    /// <param name="code"></param>
+    /// <param name="description"></param>
+    /// <param name="metadata"></param>
+    /// <returns></returns>
+    public static Error Forbidden(string code, string description, IReadOnlyDictionary<string, object?>? metadata = null) =>
+        new(code, description, ErrorType.Forbidden, metadata);
+
+    /// <summary>
+    /// Creates a new instance of the <see cref="Error"/> class with the specified code, description and optional metadata, and sets the error type to <see cref="ErrorType.Unexpected"/>.
+    /// </summary>
+    /// <param name="code"></param>
+    /// <param name="description"></param>
+    /// <param name="metadata"></param>
+    /// <returns></returns>
+    public static Error Unexpected(string code, string description, IReadOnlyDictionary<string, object?>? metadata = null) =>
+        new(code, description, ErrorType.Unexpected, metadata);
+
+    /// <summary>
+    /// Determines whether the specified <see cref="Error"/> is equal to the current <see cref="Error"/>.
+    /// </summary>
+    /// <param name="other"></param>
+    /// <returns></returns>
+    public virtual bool Equals(Error? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+
+        return EqualityContract == other.EqualityContract
+            && Code == other.Code
+            && Description == other.Description
+            && Type == other.Type
+    }
+
+    /// <summary>
+    /// Determines whether the specified object is equal to the current <see cref="Error"/>.
+    /// </summary>
+    /// <returns></returns>
+    public override int GetHashCode() => HashCode.Combine(EqualityContract, Code, Description, Type);
 }
