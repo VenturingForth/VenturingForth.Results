@@ -3,7 +3,7 @@ namespace VenturingForth.Results;
 /// <summary>
 /// Represents a validation error, which indicates that the input data is invalid or does not meet the required criteria.
 /// </summary>
-public sealed record ValidationError : Error
+public record ValidationError : Error
 {
     /// <summary>
     /// Gets the list of validation errors, which is a read-only list of <see cref="Error"/> objects 
