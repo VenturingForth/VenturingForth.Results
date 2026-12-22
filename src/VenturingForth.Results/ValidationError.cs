@@ -3,7 +3,7 @@ namespace VenturingForth.Results;
 /// <summary>
 /// Represents a validation error, which indicates that the input data is invalid or does not meet the required criteria.
 /// </summary>
-public record ValidationError : Error
+public sealed record ValidationError : Error
 {
     /// <summary>
     /// Gets the list of validation errors, which is a read-only list of <see cref="Error"/> objects 
@@ -33,13 +33,12 @@ public record ValidationError : Error
         if (other is null) return false;
         if (ReferenceEquals(this, other)) return true;
 
-        return Code == other.Code
-            && Description == other.Description
-            && Errors.SequenceEqual(other.Errors);
+        return base.Equals(other)
+            && Errors.SequenceEqual(other!.Errors);
     }
 
     /// <summary>
-    /// Returns a hash code for the current <see cref="ValidationError"/> instance, which is based on the code, description and list of validation errors.
+    /// Returns a hash code for the current <see cref="ValidationError"/>.
     /// </summary>
     /// <returns></returns>
     public override int GetHashCode() => HashCode.Combine(Code, Description, Errors);
