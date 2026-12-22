@@ -128,7 +128,7 @@ public record Error
         return EqualityContract == other.EqualityContract
             && Code == other.Code
             && Description == other.Description
-            && Type == other.Type
+            && Type == other.Type;
     }
 
     /// <summary>

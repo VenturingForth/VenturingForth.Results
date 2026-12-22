@@ -30,9 +30,6 @@ public sealed record ValidationError : Error
     /// <returns></returns>
     public virtual bool Equals(ValidationError? other)
     {
-        if (other is null) return false;
-        if (ReferenceEquals(this, other)) return true;
-
         return base.Equals(other)
             && Errors.SequenceEqual(other!.Errors);
     }
@@ -41,5 +38,12 @@ public sealed record ValidationError : Error
     /// Returns a hash code for the current <see cref="ValidationError"/>.
     /// </summary>
     /// <returns></returns>
-    public override int GetHashCode() => HashCode.Combine(Code, Description, Errors);
+    public override int GetHashCode(){
+        var hash = new HashCode();
+        hash.Add(base.GetHashCode());
+        foreach (var error in Errors){
+            hash.Add(error);
+        }
+        return hash.ToHashCode();
+    }
 }
