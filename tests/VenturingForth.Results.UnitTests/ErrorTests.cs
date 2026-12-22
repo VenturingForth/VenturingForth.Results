@@ -1,3 +1,5 @@
+using VenturingForth.Results;
+
 namespace VenturingForth.Results.UnitTests;
 
 public class ErrorTests
