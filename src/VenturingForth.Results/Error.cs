@@ -29,4 +29,19 @@ public record Error
     /// that can contain additional information about the error.
     /// </summary>
     public IReadOnlyDictionary<string, object?>? Metadata { get; init; }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Error"/> class with the specified code, description, type and optional metadata.
+    /// </summary>
+    /// <param name="code"></param>
+    /// <param name="description"></param>
+    /// <param name="type"></param>
+    /// <param name="metadata"></param>
+    public Error(string code, string description, ErrorType type, IReadOnlyDictionary<string, object?>? metadata = null)
+    {
+        Code = code;
+        Description = description;
+        Type = type;
+        Metadata = metadata;
+    }
 }
