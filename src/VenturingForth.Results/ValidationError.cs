@@ -14,20 +14,20 @@ public record ValidationError : Error
     /// <summary>
     /// Initializes a new instance of the <see cref="ValidationError"/> class with the specified code, description and list of validation errors.
     /// </summary>
-    /// <param name="code"></param>
-    /// <param name="description"></param>
-    /// <param name="errors"></param>
-    public ValidationError(string code, string description, IReadOnlyList<Error> errors)        : base(code, description, ErrorType.Validation)
+    /// <param name="code">A stable, machine-readable code that identifies the error, for example <c>User.NotFound</c>.</param>
+    /// <param name="description">A human-readable description of the error.</param>
+    /// <param name="errors">The individual errors, in order.</param>
+    public ValidationError(string code, string description, IReadOnlyList<Error> errors) : base(code, description, ErrorType.Validation)
     {
         Errors = errors;
     }
 
     /// <summary>
     /// Determines whether the specified <see cref="ValidationError"/> is equal to the current <see cref="ValidationError"/>.
-    /// Two <see cref="ValidationError"/> instances are considered equal if they have the same code, description and list of validation errors in the same order.
+    /// Two <see cref="ValidationError"/> instances are equal if they have the same runtime type, code and description, and their <see cref="Errors"/> lists hold equal errors in the same order.
     /// </summary>
-    /// <param name="other"></param>
-    /// <returns></returns>
+    /// <param name="other">The validation error to compare with the current validation error.</param>
+    /// <returns><c>true</c> if the two validation errors are equal; otherwise, <c>false</c>.</returns>
     public virtual bool Equals(ValidationError? other)
     {
         return base.Equals(other)
@@ -35,13 +35,15 @@ public record ValidationError : Error
     }
 
     /// <summary>
-    /// Returns a hash code for the current <see cref="ValidationError"/>.
+    /// Returns a hash code for the current <see cref="ValidationError"/>, based on the same values as <see cref="Equals(ValidationError)"/>.
     /// </summary>
-    /// <returns></returns>
-    public override int GetHashCode(){
+    /// <returns>A hash code for the current validation error.</returns>
+    public override int GetHashCode()
+    {
         var hash = new HashCode();
         hash.Add(base.GetHashCode());
-        foreach (var error in Errors){
+        foreach (var error in Errors)
+        {
             hash.Add(error);
         }
         return hash.ToHashCode();
