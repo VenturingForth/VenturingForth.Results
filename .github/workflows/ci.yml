@@ -1,0 +1,35 @@
+name: CI
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: restore
+        run: dotnet restore
+      - name: build
+        run: dotnet build -c Release --no-restore
+      - name: test
+        run: dotnet test -c Release --no-build --ignore-exit-code 8
+      - name: pack
+        run: dotnet pack -c Release --no-build --output ./artifacts
+      - name: upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: VenturingForth.Results
+          path: | 
+            ./artifacts/*.snupkg 
+            ./artifacts/*.nupkg
