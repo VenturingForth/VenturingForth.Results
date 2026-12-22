@@ -21,4 +21,26 @@ public record ValidationError : Error
     {
         Errors = errors;
     }
+
+    /// <summary>
+    /// Determines whether the specified <see cref="ValidationError"/> is equal to the current <see cref="ValidationError"/>.
+    /// Two <see cref="ValidationError"/> instances are considered equal if they have the same code, description and list of validation errors in the same order.
+    /// </summary>
+    /// <param name="other"></param>
+    /// <returns></returns>
+    public virtual bool Equals(ValidationError? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+
+        return Code == other.Code
+            && Description == other.Description
+            && Errors.SequenceEqual(other.Errors);
+    }
+
+    /// <summary>
+    /// Returns a hash code for the current <see cref="ValidationError"/> instance, which is based on the code, description and list of validation errors.
+    /// </summary>
+    /// <returns></returns>
+    public override int GetHashCode() => HashCode.Combine(Code, Description, Errors);
 }
