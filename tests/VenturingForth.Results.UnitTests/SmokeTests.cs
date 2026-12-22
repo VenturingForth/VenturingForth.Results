@@ -1,4 +1,4 @@
-namespace VenturingForth.Results.Tests;
+namespace VenturingForth.Results.UnitTests;
 
 public class SmokeTests
 {
