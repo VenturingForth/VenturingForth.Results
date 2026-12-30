@@ -8,6 +8,8 @@ namespace VenturingForth.Results;
 /// <typeparam name="T">The type of the value returned by the operation.</typeparam>
 public class Result<T> : Result
 {
+    private readonly T? _value;
+    
     /// <summary>
     /// Gets a value indicating whether the operation was successful.
     /// </summary>
@@ -23,7 +25,8 @@ public class Result<T> : Result
     /// <summary>
     /// Gets the value returned by the operation, if any. If the result is a failure, an InvalidOperationException will be thrown.
     /// </summary>
-    public T? Value { get; }
+    /// <exception cref="InvalidOperationException">Thrown when the result is a failure.</exception>
+    public T? Value => IsSuccess ? _value : throw new InvalidOperationException("Cannot access Value when the result is a failure.");
 
     /// <summary>
     /// Attempts to get the value returned by the operation.
@@ -32,7 +35,7 @@ public class Result<T> : Result
     /// <returns><c>true</c> if the value was retrieved successfully; otherwise, <c>false</c>.</returns>
     public bool TryGetValue([MaybeNullWhen(false)] out T value)
     {
-        value = Value;
+        value = _value;
         return IsSuccess;
     }
 
@@ -42,17 +45,14 @@ public class Result<T> : Result
     /// <param name="value">The value returned by the operation.</param>
     internal Result(T value) : base()
     {
-        throw new NotImplementedException();
+        _value = value;
     }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Result{T}"/> class with the specified error.
     /// </summary>
     /// <param name="error">The error associated with the result.</param>
-    internal Result(Error error) : base(error)
-    {
-        throw new NotImplementedException();
-    }
+    internal Result(Error error) : base(error){}
 
     /// <summary>
     /// Converts the specified value to a successful <see cref="Result{T}"/> instance.
@@ -63,6 +63,7 @@ public class Result<T> : Result
     /// This conversion is not available when <typeparamref name="T"/> is an interface type or <see cref="Error"/>.
     /// Use <see cref="Result.Success{T}(T)"/> instead.
     /// </remarks>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is null.</exception>
     public static implicit operator Result<T>(T value) => Success(value);
 
     /// <summary>
@@ -74,5 +75,6 @@ public class Result<T> : Result
     /// This conversion is not available when <typeparamref name="T"/> is <see cref="Error"/>.
     /// Use <see cref="Result.Failure{T}(Error)"/> instead.
     /// </remarks>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="error"/> is null.</exception>
     public static implicit operator Result<T>(Error error) => Failure<T>(error);
 }

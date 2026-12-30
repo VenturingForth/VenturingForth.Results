@@ -24,6 +24,7 @@ public class Result
     /// <summary>
     /// Gets the error associated with the result, if any. If the result is a success, an InvalidOperationException will be thrown.
     /// </summary>
+    /// <exception cref="InvalidOperationException">Thrown when the result is a success.</exception>
     public Error? Error => _error ?? throw new InvalidOperationException("Cannot access Error when the result is a success.");
 
     /// <summary>
