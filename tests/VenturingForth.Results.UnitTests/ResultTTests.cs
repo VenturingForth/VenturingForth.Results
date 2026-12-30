@@ -2,7 +2,7 @@ using System.Reflection;
 
 namespace VenturingForth.Results.UnitTests;
 
-public class ResultOfTTests
+public class ResultTTests
 {
     private static Error NotFound() => Error.NotFound("User.NotFound", "No user with ID 42.");
 

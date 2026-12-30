@@ -32,7 +32,7 @@ public class Result
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Result"/> class with the specified success status and optional error.
+    /// Initializes a new instance of the <see cref="Result"/> class with the optional error.
     /// </summary>
     /// <param name="error">The error associated with the result, if any.</param>
     private protected Result(Error? error = null)
