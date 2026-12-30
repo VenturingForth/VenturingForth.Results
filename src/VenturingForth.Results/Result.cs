@@ -39,4 +39,60 @@ public class Result
     {
         throw new NotImplementedException();
     }
+
+    /// <summary>
+    /// Creates a new instance of the <see cref="Result"/> class representing a successful operation.
+    /// </summary>
+    /// <returns>The successful result.</returns>
+    public static Result Success() => new Result();
+
+    /// <summary>
+    /// Creates a new instance of the <see cref="Result"/> class representing a failed operation.
+    /// </summary>
+    /// <param name="error">The error associated with the failure.</param>
+    /// <returns>The failed result.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="error"/> is null.</exception>
+    public static Result Failure(Error error)
+    {
+        if (error is null)
+        {
+            throw new ArgumentNullException(nameof(error));
+        }
+
+        return new Result(error);
+    }
+
+    /// <summary>
+    /// Creates a new instance of the <see cref="Result{T}"/> class representing a successful operation with the specified value.
+    /// </summary>
+    /// <typeparam name="T">The type of the value returned by the operation.</typeparam>
+    /// <param name="value">The value returned by the operation.</param>
+    /// <returns>The successful result.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is null.</exception>
+    public static Result<T> Success<T>(T value)
+    {
+        if (value is null)
+        {
+            throw new ArgumentNullException(nameof(value));
+        }
+
+        return new Result<T>(value);
+    }
+
+    /// <summary>
+    /// Creates a new instance of the <see cref="Result{T}"/> class representing a failed operation with the specified error.
+    /// </summary>
+    /// <typeparam name="T">The type of the value returned by the operation.</typeparam>
+    /// <param name="error">The error associated with the failure.</param>
+    /// <returns>The failed result.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="error"/> is null.</exception>
+    public static Result<T> Failure<T>(Error error)
+    {
+        if (error is null)
+        {
+            throw new ArgumentNullException(nameof(error));
+        }
+
+        return new Result<T>(error);
+    }
 }

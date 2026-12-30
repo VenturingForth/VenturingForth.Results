@@ -23,9 +23,9 @@ public class Result<T> : Result
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Result{T}"/> class with the optional value.
+    /// Initializes a new instance of the <see cref="Result{T}"/> class with the specified value.
     /// </summary>
-    /// <param name="value">The value returned by the operation, if any.</param>
+    /// <param name="value">The value returned by the operation.</param>
     internal Result(T value) : base()
     {
         throw new NotImplementedException();
