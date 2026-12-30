@@ -7,6 +7,8 @@ namespace VenturingForth.Results;
 /// </summary>
 public class Result
 {
+    private readonly Error? _error;
+
     /// <summary>
     /// Returns true if the result is a success, false otherwise.
     /// </summary>
@@ -22,7 +24,7 @@ public class Result
     /// <summary>
     /// Gets the error associated with the result, if any. If the result is a success, an InvalidOperationException will be thrown.
     /// </summary>
-    public Error? Error { get; }
+    public Error? Error => _error ?? throw new InvalidOperationException("Cannot access Error when the result is a success.");
 
     /// <summary>
     /// Attempts to get the error associated with the result.
@@ -31,8 +33,8 @@ public class Result
     /// <returns>true if the result is a failure and an error is available; otherwise, false.</returns>
     public bool TryGetError([NotNullWhen(true)] out Error? error)
     {
-        error = Error;
-        return Error is not null;
+        error = _error;
+        return error is not null;
     }
 
     /// <summary>
@@ -41,7 +43,8 @@ public class Result
     /// <param name="error">The error associated with the result, if any.</param>
     private protected Result(Error? error = null)
     {
-        throw new NotImplementedException();
+        IsSuccess = error is null;
+        _error = error;
     }
 
     /// <summary>
