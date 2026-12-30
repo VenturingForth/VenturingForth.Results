@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace VenturingForth.Results;
 
 /// <summary>
@@ -6,6 +8,18 @@ namespace VenturingForth.Results;
 /// <typeparam name="T">The type of the value returned by the operation.</typeparam>
 public class Result<T> : Result
 {
+    /// <summary>
+    /// Gets a value indicating whether the operation was successful.
+    /// </summary>
+    [MemberNotNullWhen(true, nameof(Value))]
+    public override bool IsSuccess => base.IsSuccess;
+
+    /// <summary>
+    /// Gets a value indicating whether the operation failed.
+    /// </summary>
+    [MemberNotNullWhen(false, nameof(Value))]
+    public override bool IsFailure => base.IsFailure;
+
     /// <summary>
     /// Gets the value returned by the operation, if any. If the result is a failure, an InvalidOperationException will be thrown.
     /// </summary>
@@ -16,7 +30,7 @@ public class Result<T> : Result
     /// </summary>
     /// <param name="value">When this method returns, contains the value returned by the operation, if any.</param>
     /// <returns><c>true</c> if the value was retrieved successfully; otherwise, <c>false</c>.</returns>
-    public bool TryGetValue(out T? value)
+    public bool TryGetValue([MaybeNullWhen(false)] out T value)
     {
         value = Value;
         return IsSuccess;

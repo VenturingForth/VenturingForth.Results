@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace VenturingForth.Results;
 
 /// <summary>
@@ -8,12 +10,14 @@ public class Result
     /// <summary>
     /// Returns true if the result is a success, false otherwise.
     /// </summary>
-    public bool IsSuccess { get; }
+    [MemberNotNullWhen(false, nameof(Error))]
+    public virtual bool IsSuccess { get; }
 
     /// <summary>
     /// Returns true if the result is a failure, false otherwise.
     /// </summary>
-    public bool IsFailure => !IsSuccess;
+    [MemberNotNullWhen(true, nameof(Error))]
+    public virtual bool IsFailure => !IsSuccess;
 
     /// <summary>
     /// Gets the error associated with the result, if any. If the result is a success, an InvalidOperationException will be thrown.
@@ -25,7 +29,7 @@ public class Result
     /// </summary>
     /// <param name="error">When this method returns, contains the error associated with the result, if any.</param>
     /// <returns>true if the result is a failure and an error is available; otherwise, false.</returns>
-    public bool TryGetError(out Error? error)
+    public bool TryGetError([NotNullWhen(true)] out Error? error)
     {
         error = Error;
         return Error is not null;
