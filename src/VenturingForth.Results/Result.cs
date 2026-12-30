@@ -95,4 +95,12 @@ public class Result
 
         return new Result<T>(error);
     }
+
+    /// <summary>
+    /// Converts this <see cref="Error"/> instance to a <see cref="Result"/> instance.
+    /// </summary>
+    /// <param name="error">The error to convert.</param>
+    /// <returns>The failed result.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="error"/> is null.</exception>
+    public static implicit operator Result(Error error) => Failure(error);
 }

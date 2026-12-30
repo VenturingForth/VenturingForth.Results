@@ -39,4 +39,26 @@ public class Result<T> : Result
     {
         throw new NotImplementedException();
     }
+
+    /// <summary>
+    /// Converts the specified value to a successful <see cref="Result{T}"/> instance.
+    /// </summary>
+    /// <param name="value">The value to convert.</param>
+    /// <returns>The successful result.</returns>
+    /// <remarks>
+    /// This conversion is not available when <typeparamref name="T"/> is an interface type or <see cref="Error"/>.
+    /// Use <see cref="Result.Success{T}(T)"/> instead.
+    /// </remarks>
+    public static implicit operator Result<T>(T value) => Success(value);
+
+    /// <summary>
+    /// Converts the specified error to a failed <see cref="Result{T}"/> instance.
+    /// </summary>
+    /// <param name="error">The error to convert.</param>
+    /// <returns>The failed result.</returns>
+    /// <remarks>
+    /// This conversion is not available when <typeparamref name="T"/> is <see cref="Error"/>.
+    /// Use <see cref="Result.Failure{T}(Error)"/> instead.
+    /// </remarks>
+    public static implicit operator Result<T>(Error error) => Failure<T>(error);
 }
